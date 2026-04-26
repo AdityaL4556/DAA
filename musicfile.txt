@@ -1,0 +1,1300 @@
+Assignment 1
+
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+class mobileuser{
+    string name;
+    long int mobileno;
+    float billamount;
+
+public:
+    mobileuser(){
+        name="-";
+        mobileno=0;
+        billamount=0;
+    }
+    friend class records;
+};
+
+class records{
+public:
+    mobileuser m[10];
+    int n;
+
+    records(int n1){
+        n=n1;
+    }
+
+    void accept();
+    void display();
+    void linear_search(string key);
+    void sort_records();
+    void binary_search_nr(string key);
+    void binary_search_r(string key,int low,int high);
+};
+
+void records::accept(){
+    for(int i=0;i<n;i++){
+        cout<<"Enter name mobileno billamount\n";
+        cin>>m[i].name>>m[i].mobileno>>m[i].billamount;
+    }
+}
+
+void records::display(){
+    cout<<"Name\tMobile\tBill\n";
+    for(int i=0;i<n;i++){
+        cout<<m[i].name<<"\t"<<m[i].mobileno<<"\t"<<m[i].billamount<<"\n";
+    }
+}
+
+void records::linear_search(string key){
+    for(int i=0;i<n;i++){
+        if(key==m[i].name){
+            cout<<"Name found at index "<<i<<endl;
+            return;
+        }
+    }
+    cout<<"Name not found\n";
+}
+
+void records::sort_records(){
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n;j++){
+            if(m[i].name>m[j].name){
+                swap(m[i],m[j]);
+            }
+        }
+    }
+}
+
+void records::binary_search_nr(string key){
+    int low=0,high=n-1;
+
+    while(low<=high){
+        int mid=(low+high)/2;
+
+        if(key==m[mid].name){
+            cout<<"Name found at index "<<mid<<endl;
+            return;
+        }
+        else if(key<m[mid].name)
+            high=mid-1;
+        else
+            low=mid+1;
+    }
+
+    cout<<"Name not found\n";
+}
+
+void records::binary_search_r(string key,int low,int high){
+
+    if(low>high){
+        cout<<"Name not found\n";
+        return;
+    }
+
+    int mid=(low+high)/2;
+
+    if(key==m[mid].name){
+        cout<<"Name found at index "<<mid<<endl;
+        return;
+    }
+    else if(key<m[mid].name)
+        binary_search_r(key,low,mid-1);
+    else
+        binary_search_r(key,mid+1,high);
+}
+
+int main(){
+
+    int n;
+    cout<<"Enter number of users\n";
+    cin>>n;
+
+    records r(n);
+
+    r.accept();
+    r.display();
+
+    int ch;
+    string key;
+
+    do{
+        cout<<"\n1 Linear Search\n2 Binary Search NR\n3 Binary Search R\n4 Exit\n";
+        cin>>ch;
+
+        switch(ch){
+
+        case 1:
+            cout<<"Enter name to search\n";
+            cin>>key;
+            r.linear_search(key);
+            break;
+
+        case 2:
+            cout<<"Enter name to search\n";
+            cin>>key;
+            r.sort_records();
+            r.binary_search_nr(key);
+            break;
+
+        case 3:
+            cout<<"Enter name to search\n";
+            cin>>key;
+            r.sort_records();
+            r.binary_search_r(key,0,n-1);
+            break;
+
+        case 4:
+            cout<<"Exiting\n";
+            break;
+
+        default:
+            cout<<"Invalid choice\n";
+        }
+
+    }while(ch!=4);
+
+    return 0;
+}
+Assignment-2
+
+
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+class mobileuser{
+    string name;
+    long int mobileno;
+    float billamount;
+
+public:
+    mobileuser(){
+        name="-";
+        mobileno=0;
+        billamount=0;
+    }
+    friend class records;
+};
+
+class records{
+public:
+    mobileuser m[10];
+    int n;
+
+    records(int n1){
+        n=n1;
+    }
+
+    void accept();
+    void display();
+
+    void merge_sort(int low,int high);
+    void merge(int low,int mid,int high);
+
+    void quick_sort(int low,int high);
+    int partition(int low,int high);
+};
+
+void records::accept(){
+    for(int i=0;i<n;i++){
+        cout<<"Enter name mobileno billamount:\n";
+        cin>>m[i].name>>m[i].mobileno>>m[i].billamount;
+    }
+}
+
+void records::display(){
+    cout<<"\nName\tMobile\tBill\n";
+    for(int i=0;i<n;i++){
+        cout<<m[i].name<<"\t"<<m[i].mobileno<<"\t"<<m[i].billamount<<"\n";
+    }
+}
+
+void records::merge(int low,int mid,int high){
+
+    mobileuser b[10];
+
+    int i=low,j=mid+1,k=low;
+
+    while(i<=mid && j<=high){
+        if(m[i].name < m[j].name)
+            b[k++]=m[i++];
+        else
+            b[k++]=m[j++];
+    }
+
+    while(i<=mid)
+        b[k++]=m[i++];
+
+    while(j<=high)
+        b[k++]=m[j++];
+
+    for(int x=low;x<=high;x++)
+        m[x]=b[x];
+}
+
+void records::merge_sort(int low,int high){
+
+    if(low < high){
+        int mid=(low+high)/2;
+
+        merge_sort(low,mid);
+        merge_sort(mid+1,high);
+
+        merge(low,mid,high);
+    }
+}
+
+int records::partition(int low,int high){
+
+    string pivot = m[high].name;
+    int i=low-1;
+
+    for(int j=low;j<high;j++){
+        if(m[j].name < pivot){
+            i++;
+            swap(m[i],m[j]);
+        }
+    }
+
+    swap(m[i+1],m[high]);
+    return i+1;
+}
+
+void records::quick_sort(int low,int high){
+
+    if(low < high){
+        int p=partition(low,high);
+
+        quick_sort(low,p-1);
+        quick_sort(p+1,high);
+    }
+}
+
+int main(){
+
+    int n;
+    cout<<"Enter number of mobile users:\n";
+    cin>>n;
+
+    records r(n);
+
+    r.accept();
+    r.display();
+
+    int ch;
+
+    do{
+        cout<<"\n1. Merge Sort\n2. Quick Sort\n3. Exit\n";
+        cin>>ch;
+
+        switch(ch){
+
+        case 1:
+            r.merge_sort(0,n-1);
+            cout<<"\nSorted using Merge Sort:\n";
+            r.display();
+            break;
+
+        case 2:
+            r.quick_sort(0,n-1);
+            cout<<"\nSorted using Quick Sort:\n";
+            r.display();
+            break;
+
+        case 3:
+            cout<<"Exiting...\n";
+            break;
+
+        default:
+            cout<<"Invalid choice\n";
+        }
+
+    }while(ch!=3);
+
+    return 0;
+}
+
+Assignment-4
+
+#include<iostream>
+using namespace std;
+class graph{
+    int cost[10][10];
+    int t[10][3];
+    int n,r=0;
+    public:
+        graph();
+        void create();
+        void display();
+        int prims();
+};
+graph :: graph(){
+    cout<<"Enter total vertices"<<endl;
+    cin>>n;
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            cost[i][j] = 999;
+        }
+    }
+}
+void graph :: create(){
+    int i,j,dis;
+    char ch = 'Y';
+    while(ch == 'Y' || ch =='y'){
+        cout<<"Enter vertices (0 to "<<n-1<<")"<<endl;
+        cin>>i>>j;
+
+        if(i<0 || i>=n || j<0 || j>=n){
+            cout<<"Invalid vertices! Try again.\n";
+            continue;
+        }
+
+        cout<<"Enter the distance between them"<<endl;
+        cin>>dis;
+
+        cost[i][j] = cost[j][i] = dis;
+
+        cout<<"Do you want to add more connections:(Y/N)"<<endl;
+        cin>>ch;
+    }  
+}
+int graph :: prims(){
+    int sv, mincost = 0;
+    int count=0;
+    int nearest[10];
+    cout<<"Enter the Starting Vertex"<<endl;
+    cin>>sv;
+    if(sv<0 || sv>=n){
+        cout<<"Invalid starting vertex\n";
+        return 0;
+    }
+    r = 0;
+    for(int i=0;i<n;i++)
+        nearest[i] = sv;
+    nearest[sv] = -1;
+    for(int i=1;i<n;i++){
+        int min = 999;
+        int j = -1;
+
+        for(int k=0;k<n;k++){
+            if(nearest[k] != -1 && cost[k][nearest[k]] < min){
+                min = cost[k][nearest[k]];
+                j = k;
+            }
+        }
+        t[r][0] = nearest[j];
+        t[r][1] = j;
+        t[r][2] = min;
+        r++;
+        mincost += min;
+        count++;
+        nearest[j] = -1;
+        for(int k=0;k<n;k++){
+            if(nearest[k] != -1 && cost[k][j] < cost[k][nearest[k]])
+                nearest[k] = j;
+        }
+    }
+    if(count==n-1){
+        return mincost;
+    }
+    else{
+        return -1;
+    }
+}
+
+void graph :: display(){
+    cout<<"\tvertex1\tvertex2\tdistance"<<endl;
+    for(int i=0;i<r;i++){
+        cout<<"\t"<<t[i][0]<<"\t"<<t[i][1]<<"\t"<<t[i][2]<<endl;
+    }
+}
+int main(){
+    graph g;
+    int ch=0;
+    while(ch!=4){
+        cout<<"1.Create\n2.Create MST using prim's algorithm\n3.Display the MST\n4.Exit"<<endl;
+        cin>>ch;
+        switch(ch){
+            case 1:{
+                g.create();
+                break;
+            }
+            case 2:
+            { 
+               int cost = g.prims();
+               if(cost==-1){
+                cout<<"MST not applicable.";
+               }
+               else{
+                cout<<"Minimum Cost = "<<cost<<endl;
+               }
+                break;
+            }
+            case 3:
+                g.display();
+                break;
+            case 4:
+                break;
+        }
+    }
+    return 0;
+}
+Assignment-6
+
+#include <iostream>
+using namespace std;
+#define max 20
+class knapsack {
+private:
+    int cap, B[max][max], n, wt[max], val[max];
+
+public:
+    knapsack(int n) {
+        cout << "Enter the capacity of the bag: "<<endl;
+        cin >> cap;
+        cout << "Enter all the weights along with their profits : "<<endl;
+        for (int i = 1; i <= n; i++) {
+            cout << "Enter weight and its profit : ";
+            cin >> wt[i] >> val[i];
+        }
+        for (int w = 0; w <= cap; w++) {
+            B[0][w] = 0;
+        }
+        for (int i = 0; i <= n; i++) {
+            B[i][0] = 0;
+        }       
+        for (int i = 1; i <= n; i++) {
+            for (int w = 0; w <= cap; w++) {
+                if (wt[i] <= w) {
+                    if (val[i] + B[i - 1][w - wt[i]] > B[i - 1][w]) {
+                        B[i][w] = val[i] + B[i - 1][w - wt[i]];
+                    } else { 
+                        B[i][w] = B[i - 1][w];
+                    }
+                } else {
+                    B[i][w] = B[i - 1][w];
+                }
+            }
+        }
+        cout<<"Matrix is: "<<endl;
+        for(int i=0; i<=n; i++){
+            for(int w=0; w<=cap; w++){
+                cout<<B[i][w]<<"\t";
+            }
+            cout<<endl;
+        }
+        
+        cout<<"Maximum Profit is: " << B[n][cap]<<endl;
+        cout<<"Items included are: \n";
+        int i=n, w=cap;
+        while(i>0 && w>0){
+            if(B[i][w]!=B[i-1][w]){
+                cout<<"Item "<<i<<" Weight "<<wt[i]<<" Profit "<<val[i]<<"\n";
+                w=w-wt[i];
+            }
+            i--;
+        }
+    }
+};
+int main() {
+    int n;
+    cout << "Enter the number of objects : "<<endl;
+    cin >> n;
+    knapsack k(n);
+    return 0;
+}
+
+Assignment-7
+
+#include <iostream>
+#include <cmath>
+using namespace std;
+class queen {
+
+public:
+   int x[20];
+  int n;
+   int count;
+   bool place(int i, int j);
+  void nqueen(int i);
+  void display();
+  void chess();
+};
+
+bool queen::place(int i, int j) {
+   for (int k = 1; k <= i - 1; k++) {
+       if (x[k] == j || abs(x[k] - j) == abs(k - i))
+        return false;
+   }
+   return true;
+}
+
+void queen::display() {
+   count++;
+  cout << "Solution " << count << ": ";
+   for (int i = 1; i <= n; i++) {
+     cout << "x" << i << "=" << x[i];
+       if (i < n)
+           cout << ", ";
+   }
+   cout << endl;
+   chess();
+
+}
+
+void queen::nqueen(int i) {
+   for (int j = 1; j <= n; j++) {
+      if (place(i, j)) {
+         x[i] = j;
+          if (i == n) {
+            display();
+           } else {
+               nqueen(i + 1);
+
+           }
+       }
+   }
+}
+
+void queen::chess() {
+  for (int i = 1; i <= n; i++) {
+      for (int j = 1; j <= n; j++) {
+         if (x[i] == j)
+             cout << "Q ";
+           else
+               cout << ". ";
+       }
+       cout << endl;
+   }
+}
+
+ 
+
+int main() {
+
+   queen q;
+   
+   cout << "Enter n: ";
+   cin >> q.n;
+
+   q.count = 0;
+   q.nqueen(1);
+   
+   cout << "Total solutions = " << q.count << endl;
+   
+   return 0;
+
+}
+Assignment -3 
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class gnode {
+    int User_ID;
+    string Name;
+    gnode* next;
+    friend class graph;
+};
+
+class Stack {
+    int stk[50], top;
+public:
+    Stack() { top = -1; }
+    void push(int x) { stk[++top] = x; }
+    int pop() { return stk[top--]; }
+    bool isEmpty() { return top == -1; }
+};
+
+class Queue {
+    int q[50], front, rear;
+public:
+    Queue() { front = rear = -1; }
+    void Insert(int x) {
+        if (rear == -1) front = rear = 0;
+        else ++rear;
+        q[rear] = x;
+    }
+    int Delete() {
+        int x = q[front];
+        if (front == rear) front = rear = -1;
+        else ++front;
+        return x;
+    }
+    bool isEmpty() { return front == -1; }
+};
+
+class graph {
+private:
+    gnode* head[20];
+    int visited[20];
+    string NewName;
+
+public:
+    int n;
+    graph();
+    void create();
+    void display();
+    void DFS();
+    void DFS_r(int v);
+    void DFS_nr();   // changed
+    void BFS();      // changed
+};
+
+graph::graph() {
+    cout << "Enter number of friends (max 20): ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        cout << "Enter name of friend " << i << ": ";
+        cin >> NewName;
+
+        head[i] = new gnode();
+        head[i]->User_ID = i;
+        head[i]->Name = NewName;
+        head[i]->next = NULL;
+    }
+}
+
+void graph::create() {
+    char ch;
+    for (int i = 0; i < n; i++) {
+        gnode* temp = head[i];
+
+        cout << "\nEnter friends of " << head[i]->Name << " (ID 0 to " << n-1 << "):\n";
+
+        do {
+            int v;
+            cout << "Enter friend ID: ";
+            cin >> v;
+
+            if (v < 0 || v >= n) {
+                cout << "Invalid ID!\n";
+            }
+            else if (v == i) {
+                cout << "Self loops are not allowed.\n";
+            }
+            else {
+                gnode* curr = new gnode();
+                curr->User_ID = v;
+                curr->Name = head[v]->Name;
+                curr->next = NULL;
+
+                temp->next = curr;
+                temp = temp->next;   // your preferred style
+            }
+
+            cout << "Add another friend for " << head[i]->Name << "? (Y/N): ";
+            cin >> ch;
+
+        } while (ch == 'Y' || ch == 'y');
+    }
+}
+
+void graph::display() {
+    for (int i = 0; i < n; i++) {
+        gnode* temp = head[i];
+
+        cout << "\n[" << head[i]->Name << "] -> ";
+        temp = temp->next;
+
+        while (temp != NULL) {
+            cout << temp->Name << " (ID:" << temp->User_ID << ") -> ";
+            temp = temp->next;
+        }
+        cout << "NULL";
+    }
+    cout << "\n";
+}
+
+void graph::DFS() {
+    for (int i = 0; i < n; i++) visited[i] = 0;
+
+    int v;
+    cout << "Enter starting vertex ID for DFS (0 to " << n-1 << "): ";
+    cin >> v;
+
+    DFS_r(v);
+}
+
+void graph::DFS_r(int v) {
+    cout << v << " ";
+    visited[v] = 1;
+
+    gnode* temp = head[v]->next;
+    while (temp != NULL) {
+        int w = temp->User_ID;
+        if (visited[w] == 0)
+            DFS_r(w);
+        temp = temp->next;
+    }
+}
+
+void graph::DFS_nr() {
+    int v;
+    cout << "Enter starting vertex ID for DFS_nr (0 to " << n-1 << "): ";
+    cin >> v;
+
+    for (int i = 0; i < n; i++) visited[i] = 0;
+
+    Stack stk;
+    stk.push(v);
+    visited[v] = 1;
+
+    do {
+        v = stk.pop();
+        cout << v << " ";
+
+        gnode* temp = head[v]->next;
+        while (temp != NULL) {
+            int w = temp->User_ID;
+
+            if (visited[w] == 0) {
+                stk.push(w);
+                visited[w] = 1;
+            }
+
+            temp = temp->next;
+        }
+    } while (!stk.isEmpty());
+}
+
+void graph::BFS() {
+    int v;
+    cout << "Enter starting vertex ID for BFS (0 to " << n-1 << "): ";
+    cin >> v;
+
+    for (int i = 0; i < n; i++) visited[i] = 0;
+
+    Queue q;
+    q.Insert(v);
+    visited[v] = 1;
+
+    while (!q.isEmpty()) {
+        v = q.Delete();
+        cout << v << " ";
+
+        gnode* temp = head[v]->next;
+        while (temp != NULL) {
+            int w = temp->User_ID;
+
+            if (visited[w] == 0) {
+                q.Insert(w);
+                visited[w] = 1;
+            }
+
+            temp = temp->next;
+        }
+    }
+}
+
+int main() {
+    graph obj;
+    int choice;
+    char cont;
+
+    do {
+        cout << "\n1)Create\n2)Display\n3)DFS_r\n4)DFS_nr\n5)BFS\n9)Exit\n";
+        cout << "Choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: obj.create(); break;
+            case 2: obj.display(); break;
+            case 3: obj.DFS(); break;
+            case 4: obj.DFS_nr(); break;
+            case 5: obj.BFS(); break;
+            case 9: return 0;
+        }
+
+        cout << "\nCONTINUE? (y/n): ";
+        cin >> cont;
+
+    } while (cont == 'y' || cont == 'Y');
+
+    return 0;
+}
+
+Assignment-8
+
+#include<iostream>
+#include<fstream>
+#include<string>
+using namespace std;
+
+class student
+{
+    int rollno, marks;
+    string name;
+    friend class records;
+};
+
+class hashing
+{
+    int rollno, pos;
+public:
+    hashing()
+    {
+        rollno = -1;
+        pos = -1;
+    }
+    friend class records;
+};
+
+class records
+{
+    student stud;
+    hashing h[10];
+    int s, relt;
+
+public:
+    records();
+    void create_wor();
+    void create_wr();
+    void retrieve();
+    void modify();
+    void displayall();
+};
+
+records::records()
+{
+    s = sizeof(student);
+    relt = 0;
+
+    for (int i = 0; i < 10; i++)
+    {
+        h[i].rollno = -1;
+        h[i].pos = -1;
+    }
+}
+
+void records::create_wor()
+{
+    fstream f("student.txt", ios::binary | ios::app | ios::out);
+    char ans;
+    int loc;
+
+    do
+    {
+        cout << "\nEnter Roll No: ";
+        cin >> stud.rollno;
+
+        cout << "Enter Name: ";
+        cin >> stud.name;
+
+        cout << "Enter Marks: ";
+        cin >> stud.marks;
+
+        loc = stud.rollno % 10;
+
+        if (h[loc].rollno == -1)
+        {
+            h[loc].rollno = stud.rollno;
+            h[loc].pos = relt;
+        }
+        else
+        {
+            for (int i = 1; i < 10; i++)
+            {
+                int newloc = (loc + i) % 10;
+
+                if (h[newloc].rollno == -1)
+                {
+                    h[newloc].rollno = stud.rollno;
+                    h[newloc].pos = relt;
+                    break;
+                }
+            }
+        }
+
+        f.write((char*)&stud, s);
+        relt++;
+
+        cout << "\nAdd more? (y/n): ";
+        cin >> ans;
+
+    } while (ans == 'y' || ans == 'Y');
+
+    f.close();
+}
+
+void records::create_wr()
+{
+    fstream f("student.txt", ios::binary | ios::app | ios::out);
+    char ans;
+    int loc;
+
+    do
+    {
+        cout << "\nEnter Roll No: ";
+        cin >> stud.rollno;
+
+        cout << "Enter Name: ";
+        cin >> stud.name;
+
+        cout << "Enter Marks: ";
+        cin >> stud.marks;
+
+        loc = stud.rollno % 10;
+
+        if (h[loc].rollno == -1)
+        {
+            h[loc].rollno = stud.rollno;
+            h[loc].pos = relt;
+        }
+        else
+        {
+            int occupant_home = h[loc].rollno % 10;
+
+            if (occupant_home == loc)
+            {
+                for (int i = 1; i < 10; i++)
+                {
+                    int newloc = (loc + i) % 10;
+
+                    if (h[newloc].rollno == -1)
+                    {
+                        h[newloc].rollno = stud.rollno;
+                        h[newloc].pos = relt;
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                int temp_roll = h[loc].rollno;
+                int temp_pos = h[loc].pos;
+
+                h[loc].rollno = stud.rollno;
+                h[loc].pos = relt;
+
+                for (int i = 1; i < 10; i++)
+                {
+                    int newloc = (loc + i) % 10;
+
+                    if (h[newloc].rollno == -1)
+                    {
+                        h[newloc].rollno = temp_roll;
+                        h[newloc].pos = temp_pos;
+                        break;
+                    }
+                }
+            }
+        }
+
+        f.write((char*)&stud, s);
+        relt++;
+
+        cout << "\nAdd more? (y/n): ";
+        cin >> ans;
+
+    } while (ans == 'y' || ans == 'Y');
+
+    f.close();
+}
+
+void records::retrieve()
+{
+    fstream f("student.txt", ios::binary | ios::in);
+
+    int roll;
+    cout << "\nEnter Roll No to search: ";
+    cin >> roll;
+
+    student temp;
+    bool found = false;
+
+    while (f.read((char*)&temp, s))
+    {
+        if (temp.rollno == roll)
+        {
+            cout << "\nRecord Found\n";
+            cout << temp.rollno << "\t" << temp.name << "\t" << temp.marks << endl;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found)
+        cout << "\nRecord not found\n";
+
+    f.close();
+}
+
+void records::modify()
+{
+    fstream f("student.txt", ios::binary | ios::in | ios::out);
+
+    int roll;
+    cout << "\nEnter Roll No to modify: ";
+    cin >> roll;
+
+    student temp;
+
+    while (f.read((char*)&temp, s))
+    {
+        if (temp.rollno == roll)
+        {
+            cout << "\nEnter New Data\n";
+
+            cout << "Roll No: ";
+            cin >> temp.rollno;
+
+            cout << "Name: ";
+            cin >> temp.name;
+
+            cout << "Marks: ";
+            cin >> temp.marks;
+
+            f.seekp(-s, ios::cur);
+            f.write((char*)&temp, s);
+
+            cout << "\nRecord Updated\n";
+            break;
+        }
+    }
+
+    f.close();
+}
+
+void records::displayall()
+{
+    fstream f("student.txt", ios::binary | ios::in);
+    student temp;
+
+    cout << "\nRollNo\tName\tMarks\n";
+
+    while (f.read((char*)&temp, s))
+    {
+        cout << temp.rollno << "\t" << temp.name << "\t" << temp.marks << endl;
+    }
+
+    f.close();
+}
+
+int main()
+{
+    records r;
+    int ch;
+
+    do
+    {
+        cout << "\n1. Create Student Database (WOR)";
+        cout << "\n2. Create Student Database (WR)";
+        cout << "\n3. Display Database";
+        cout << "\n4. Add Record";
+        cout << "\n5. Search Record";
+        cout << "\n6. Modify Record";
+        cout << "\n7. Exit";
+
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch (ch)
+        {
+        case 1:
+            r.create_wor();
+            break;
+
+        case 2:
+            r.create_wr();
+            break;
+
+        case 3:
+            r.displayall();
+            break;
+
+        case 4:
+            r.create_wor();
+            break;
+
+        case 5:
+            r.retrieve();
+            break;
+
+        case 6:
+            r.modify();
+            break;
+
+        case 7:
+            return 0;
+        }
+
+    } while (ch != 7);
+
+    return 0;
+}
+
+Assignment-5
+
+#include <iostream>
+#include <cstring>
+using namespace std;
+
+class node {
+char word[20];
+char meaning[100];
+int height;
+node *left, *right;
+
+public:
+node(char w[], char m[]) {
+strcpy(word, w);
+strcpy(meaning, m);
+height = 0;
+left = right = NULL;
+}
+
+friend class avl;
+};
+
+class avl {
+node *root;
+
+int height(node *t) {
+if (t == NULL)
+return -1;
+int lh=height(t->left);
+int rh=height(t->right);
+if(lh>rh)
+return lh+1;
+else
+return rh+1;
+}
+
+int getBalance(node *t) {
+if (t == NULL)
+return 0;
+return height(t->left) - height(t->right);
+}
+
+
+node* LL(node *A) {
+node *B = A->left;
+node *BR = B->right;
+
+B->right = A;
+A->left = BR;
+return B;
+}
+node* RR(node *A) {
+node *B = A->right;
+node *BL = B->left;
+
+B->left = A;
+A->right = BL;
+return B;
+}
+
+node* LR(node *A) {
+node *B = A->left;
+node *C = B->right;
+node *CL = C->left;
+node *CR = C->right;
+C->left = B;
+C->right = A;
+B->right = CL;
+A->left = CR;
+return C;
+}
+
+node* RL(node *A) {
+node *B = A->right;
+node *C = B->left;
+node *CL = C->left;
+node *CR = C->right;
+C->right = B;
+C->left = A;
+B->left = CR;
+A->right = CL;
+return C;
+}
+
+node* insert(node *t, char w[], char m[]) {
+if (t == NULL) {
+return new node(w, m);
+}
+
+if (strcmp(w, t->word) < 0)
+t->left = insert(t->left, w, m);
+
+else if (strcmp(w, t->word) > 0)
+t->right = insert(t->right, w, m);
+
+else {
+cout << "Word already exists!\n";
+return t;
+}
+
+int BF = getBalance(t);
+
+if (BF > 1 && strcmp(w, t->left->word) < 0)
+return LL(t);
+if (BF < -1 && strcmp(w, t->right->word) > 0)
+return RR(t);
+
+if (BF > 1 && strcmp(w, t->left->word) > 0)
+return LR(t);
+if (BF < -1 && strcmp(w, t->right->word) < 0)
+return RL(t);
+
+return t;
+}
+
+void inorder(node *t) {
+if (t != NULL) {
+inorder(t->left);
+cout << t->word << " : " << t->meaning << endl;
+inorder(t->right);
+}
+}
+
+public:
+avl() {
+root = NULL;
+}
+
+void insertNode(char w[], char m[]) {
+root = insert(root, w, m);
+}
+
+void display() {
+inorder(root);
+}
+};
+
+int main() {
+avl tree;
+char word[20], meaning[100];
+char ch;
+
+do {
+cout << "Enter word: ";
+cin>>word;
+
+cout << "Enter meaning: ";
+cin>>meaning;
+
+tree.insertNode(word, meaning);
+
+cout << "Continue? (y/n): ";
+cin >> ch;
+
+} while (ch == 'y' || ch == 'Y');
+
+cout << "\nDictionary traversal (Inorder):\n";
+tree.display();
+
+return 0;
+}
+
+
